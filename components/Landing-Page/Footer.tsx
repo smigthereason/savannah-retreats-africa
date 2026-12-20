@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footer, navLinks } from "@/lib/data";
 import Image from "next/image";
+import SocialLinks from "@/components/shared/SocialLinks";
 
 export default function Footer() {
   /*
@@ -27,10 +28,10 @@ export default function Footer() {
     }
 
     return [];
-  });
+  }).filter((link) => link.href !== "/contact");
 
   return (
-    <footer className="bg-umber pt-20 pb-10">
+    <footer className="bg-umber pt-20 pb-28">
       <div className="section-pad mx-auto max-w-8xl">
         {/* Main grid */}
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -114,9 +115,12 @@ export default function Footer() {
               ))}
             </div>
 
-            <p className="mt-4 text-sm text-linen/70">
+            <a
+              href={footer.phoneHref}
+              className="mt-4 inline-block text-sm text-linen/70 transition-colors hover:text-linen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-linen"
+            >
               {footer.phone}
-            </p>
+            </a>
 
             <a
               href={`mailto:${footer.email}`}
@@ -125,19 +129,8 @@ export default function Footer() {
               {footer.email}
             </a>
 
-            {/* Social */}
-            <div className="mt-6 flex flex-wrap gap-4">
-              {["Instagram", "X", "YouTube", "Facebook"].map(
-                (social) => (
-                  <span
-                    key={social}
-                    className="cursor-pointer text-xs uppercase tracking-widest2 text-linen/50 transition-colors hover:text-ochre"
-                  >
-                    {social}
-                  </span>
-                )
-              )}
-            </div>
+            {/* Official social media profiles */}
+            <SocialLinks tone="dark" className="mt-5" />
           </div>
         </div>
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, MapPin, PhoneCall } from "lucide-react";
 import { footer } from "@/lib/data";
+import SocialLinks from "@/components/shared/SocialLinks";
 import { packages } from "@/lib/packages-data";
 import { lodges } from "@/lib/lodges-data";
 import { submitInquiry } from "@/lib/submitInquiry";
@@ -91,7 +92,12 @@ export default function ContactSection() {
                   <p className="text-[10px] uppercase tracking-widest2 text-ink/50">
                     Reservations
                   </p>
-                  <p className="font-display text-lg text-umber">{footer.phone}</p>
+                  <a
+                    href={footer.phoneHref}
+                    className="font-display text-lg text-umber transition-colors hover:text-ochre focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber"
+                  >
+                    {footer.phone}
+                  </a>
                 </div>
               </div>
 
@@ -123,6 +129,13 @@ export default function ContactSection() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            <div className="mt-10 border-t border-umber/15 pt-5">
+              <p className="text-[10px] uppercase tracking-widest2 text-ink/70">
+                Follow us
+              </p>
+              <SocialLinks tone="light" className="mt-3" />
             </div>
           </div>
 

@@ -281,9 +281,9 @@ export default function CTABooking() {
                   <p className="text-[10px] uppercase tracking-widest2 text-linen/60">
                     {intro.phoneLabel}
                   </p>
-                  <p className="font-display text-xl text-linen mt-0.5">
+                  <a href={intro.phoneHref} className="font-display text-xl text-linen mt-0.5 transition-colors hover:text-ochre focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-linen">
                     {intro.phone}
-                  </p>
+                  </a>
                 </div>
               </div>
             </div>

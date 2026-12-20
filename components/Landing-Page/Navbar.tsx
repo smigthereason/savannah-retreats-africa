@@ -392,10 +392,7 @@ export default function Navbar() {
 
           <div className="flex flex-col gap-2 text-xs text-umber/80">
             <a
-              href={`tel:${footer.phone.replace(
-                /[^+\d]/g,
-                ""
-              )}`}
+              href={footer.phoneHref}
               className="transition-colors hover:text-ochre"
             >
               {footer.phone}

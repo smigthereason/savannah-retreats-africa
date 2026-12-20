@@ -27,6 +27,7 @@
  */
 
 import nodemailer, { type Transporter } from "nodemailer";
+import { businessContact } from "./business-contact";
 
 type SendMailInput = {
   to: string;
@@ -194,7 +195,7 @@ const LOGO_URL = `${SITE_URL}/logo-no-bg.png`;
 // Business contact details displayed in transactional email footers.
 // Keep these in sync with the website footer and structured metadata.
 const BUSINESS_ADDRESS = "Spokane, Washington, United States";
-const BUSINESS_PHONE = "+1 (682) 346-4863";
+const BUSINESS_PHONE = businessContact.phone;
 
 const COLORS = {
   linen: "#F7F4F0",
@@ -254,7 +255,7 @@ function emailShell({
             <tr>
               <td style="padding: 24px 40px 40px; border-top:1px solid rgba(58,50,44,0.08); font-family: Arial, Helvetica, sans-serif; font-size:12px; line-height:1.8; color:${COLORS.ink}; text-align:center;">
                 ${escapeHtml(BUSINESS_ADDRESS)}<br/>
-                ${escapeHtml(BUSINESS_PHONE)}<br/>
+                <a href="${escapeHtml(businessContact.phoneHref)}" style="color:${COLORS.ochre}; text-decoration:underline;">${escapeHtml(BUSINESS_PHONE)}</a><br/>
                 <a href="${SITE_URL}" style="color:${COLORS.ochre}; text-decoration:underline;">Visit our website</a>
               </td>
             </tr>

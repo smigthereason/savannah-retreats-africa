@@ -35,7 +35,9 @@ export default function Intro() {
                 <p className="text-xs uppercase tracking-widest2 text-ink/70">
                   {intro.phoneLabel}
                 </p>
-                <p className="font-display text-xl text-umber">{intro.phone}</p>
+                <a href={intro.phoneHref} className="inline-block font-display text-xl text-umber transition-colors hover:text-ochre focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber">
+                  {intro.phone}
+                </a>
               </div>
             </div>
           </div>

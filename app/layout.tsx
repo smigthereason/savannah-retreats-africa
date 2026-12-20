@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Raleway } from "next/font/google";
 import "./globals.css";
+import { businessContact, socialLinks } from "@/lib/business-contact";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -54,11 +55,8 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Full street address still being finalized — deliberately just
-  // state/country (Texas, matching the business phone's Fort
-  // Worth/DFW area code) rather than a fabricated street/ZIP. Update
-  // once confirmed, and keep in sync with lib/data.ts's `footer`
-  // object and lib/mail.ts's email footer.
+  // Full US and Kenyan office addresses are awaiting approval.
+  // Preserve the existing state/country until the team provides them.
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
@@ -71,7 +69,10 @@ export default function RootLayout({
       addressRegion: "WA",
       addressCountry: "US",
     },
-    telephone: "+1-682-346-4863",
+    telephone: businessContact.phoneE164,
+    sameAs: socialLinks
+      .filter(({ canonicalProfile }) => canonicalProfile)
+      .map(({ href }) => href),
     priceRange: "$$$",
   };
 

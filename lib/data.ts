@@ -1,6 +1,8 @@
 // Placeholder content. Structured field-by-field so it can be swapped
 // for Sanity-fetched data later without reshaping the components.
 
+import { businessContact } from "./business-contact";
+
 // export const navLinks = [
 //   { label: "Home", href: "/" },
 //   { label: "About", href: "/about" },
@@ -103,7 +105,8 @@ export const intro = {
     "Every itinerary is built around one traveler or one family at a time. Your guide, vehicle, and camp stay the same for the length of the trip, so the days build on each other instead of resetting at every stop.",
   ],
   phoneLabel: "Plan a Trip",
-  phone: "+1 (682) 346-4863",
+  phone: businessContact.phone,
+  phoneHref: businessContact.phoneHref,
   image:
     "https://images.unsplash.com/photo-1547970810-dc1eac37d174?q=80&w=1600&auto=format&fit=crop",
 };
@@ -226,13 +229,12 @@ export const trustedBy = [
 export const footer = {
   about:
     "Savannah Retreats Africa designs private, fully guided safari journeys across Kenya, built one traveler at a time.",
-  // Full street address still being finalized — deliberately left as
-  // just state/country (derived from the business phone's area code,
-  // Fort Worth/DFW, TX) rather than inventing a specific street/ZIP.
-  // Replace with the real mailing address once confirmed.
+  // Keep the existing city/state until the full US and Kenyan office
+  // addresses are supplied and approved.
   address: ["Spokane", "Washington"],
-  phone: "+1 (682) 346-4863",
-  email: "info@savannahretreatsafrica.com",
+  phone: businessContact.phone,
+  phoneHref: businessContact.phoneHref,
+  email: businessContact.email,
 };
 
 // ── "Kenya at a Glance" — the homepage story beats the client asked
